@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="CardIdentifier/CardIdentifier.vbproj" Id="349dd3de-b726-4038-bb1b-0a5c93aa8edc" />
+  <Project Path="HelloWorld/HelloWorld.vbproj" Id="a2b57a26-6f58-4605-a436-f3d4bc007676" />
+  <Project Path="MathTutor/MathTutor.vbproj" Id="50854c2a-92b2-4705-8b6f-53bbd83b6c43" />
+  <Project Path="SalesTaxCalc/SalesTaxCalc.vbproj" Id="05abb1c8-e62e-4a1a-b2a6-0adacf952305" />
+  <Project Path="TestWFA/TestWFA.vbproj" />
+  <Project Path="ThreeButtonApp/ThreeButtonApp.vbproj" Id="58e51d60-2754-417b-ba2c-1950bc0a0ce0" />
+  <Project Path="TranslatorApp/TranslatorApp.vbproj" Id="19aab911-222c-4d76-a859-e569f3b24405" />
+  <Project Path="WageCalcDemoSelf/WageCalcDemoSelf.vbproj" />
+</Solution>
