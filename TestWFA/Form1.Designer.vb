@@ -36,7 +36,7 @@ Partial Class Form1
         ' Label3
         ' 
         Label3.AutoSize = True
-        Label3.Font = New Font("Arial Narrow", 20.0F)
+        Label3.Font = New Font("Arial Narrow", 20F)
         Label3.Location = New Point(258, 363)
         Label3.Name = "Label3"
         Label3.Size = New Size(246, 40)
@@ -113,7 +113,7 @@ Partial Class Form1
         ' 
         ' Form1
         ' 
-        AutoScaleDimensions = New SizeF(10.0F, 24.0F)
+        AutoScaleDimensions = New SizeF(10F, 24F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(732, 557)
         Controls.Add(Label5)
@@ -125,7 +125,7 @@ Partial Class Form1
         Controls.Add(Button1)
         Controls.Add(ListBox1)
         Controls.Add(Label3)
-        Font = New Font("Arial Narrow", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Font = New Font("Arial Narrow", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Margin = New Padding(4)
         Name = "Form1"
         Text = "CarpetCorp App"
