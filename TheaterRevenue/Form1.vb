@@ -53,13 +53,13 @@
 
 
             ' Output updates
-            lblGrossAdultTicketSalesOUTPUT.Text = AdltGross
-            lblGrossChldTicketSalesOUTPUT.Text = ChldGross
-            lblTotalGrossRevOUTPUT.Text = TotalGross
+            lblGrossAdultTicketSalesOUTPUT.Text = AdltGross.ToString("C2")
+            lblGrossChldTicketSalesOUTPUT.Text = ChldGross.ToString("C2")
+            lblTotalGrossRevOUTPUT.Text = TotalGross.ToString("C2")
 
-            lblNetAdltTicketSalesOUTPUT.Text = AdltNet
-            lblNetChildSalesOUTPUT.Text = ChldNet
-            lblTotalNetRevOUTPUT.Text = TotalNet
+            lblNetAdltTicketSalesOUTPUT.Text = AdltNet.ToString("C2")
+            lblNetChildSalesOUTPUT.Text = ChldNet.ToString("C2")
+            lblTotalNetRevOUTPUT.Text = TotalNet.ToString("C2")
         Else MessageBox.Show("Invalude input to calculate detected.")
         End If
 
@@ -87,22 +87,13 @@
         Me.Close()
     End Sub
 
-    Private Sub txtAdltPricePerTicket_TextChanged(sender As Object, e As EventArgs) Handles txtAdltPricePerTicket.TextChanged
+    ' Text box handler
+
+    Private Sub ValidateAllInputs(sender As Object, e As EventArgs) Handles txtAdltPricePerTicket.TextChanged, txtAdltTicketsSold.TextChanged, txtChldPricePerTicket.TextChanged, txtChldTicketsSold.TextChanged
         Decimal.TryParse(txtAdltPricePerTicket.Text, AdltPrice)
-    End Sub
-
-    Private Sub txtAdltTicketsSold_TextChanged(sender As Object, e As EventArgs) Handles txtAdltTicketsSold.TextChanged
         Decimal.TryParse(txtAdltTicketsSold.Text, AdltSold)
-    End Sub
-
-    Private Sub txtChldPricePerTicket_TextChanged(sender As Object, e As EventArgs) Handles txtChldPricePerTicket.TextChanged
         Decimal.TryParse(txtChldPricePerTicket.Text, ChldPrice)
-
-    End Sub
-
-    Private Sub txtChldTicketsSold_TextChanged(sender As Object, e As EventArgs) Handles txtChldTicketsSold.TextChanged
         Decimal.TryParse(txtChldTicketsSold.Text, ChldSold)
-
     End Sub
 
 

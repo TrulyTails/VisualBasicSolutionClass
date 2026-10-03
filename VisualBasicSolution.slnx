@@ -1,14 +1,19 @@
 <Solution>
   <Project Path="CardIdentifier/CardIdentifier.vbproj" Id="349dd3de-b726-4038-bb1b-0a5c93aa8edc" />
+  <Project Path="FatGramCalc/FatGramCalc.vbproj" Id="5d403d9d-de29-4bd2-aca5-96b98a66e35f" />
   <Project Path="HelloWorld/HelloWorld.vbproj" Id="a2b57a26-6f58-4605-a436-f3d4bc007676" />
   <Project Path="MathTutor/MathTutor.vbproj" Id="50854c2a-92b2-4705-8b6f-53bbd83b6c43" />
   <Project Path="MPGCalc/MPGCalc.vbproj" Id="5984c5c4-be5f-4191-96bd-7c73875b5ac0" />
+  <Project Path="PickBanDEMO/PickBanDEMO.vbproj" Id="65118aca-5018-4b08-b88e-653bc85ff90d" />
   <Project Path="SalesTaxCalc/SalesTaxCalc.vbproj" Id="05abb1c8-e62e-4a1a-b2a6-0adacf952305" />
   <Project Path="Sandbox/Sandbox.vbproj" Id="5241c0f1-4e7c-462f-9ad4-3cae2b0cfb14" />
+  <Project Path="SoftwareSales/SoftwareSales.vbproj" Id="7e7f0d57-9169-47fd-bbd4-3f7c116a4fa6" />
+  <Project Path="SumOfNumbers/SumOfNumbers.vbproj" Id="ddd38d1d-25a4-44cc-906e-bad3a26d786f" />
   <Project Path="TestWFA/TestWFA.vbproj" />
   <Project Path="TheaterRevenue/TheaterRevenue.vbproj" Id="78470e35-ba10-4809-ba94-74ab5df3439a" />
   <Project Path="ThreeButtonApp/ThreeButtonApp.vbproj" Id="58e51d60-2754-417b-ba2c-1950bc0a0ce0" />
   <Project Path="TranslatorApp/TranslatorApp.vbproj" Id="19aab911-222c-4d76-a859-e569f3b24405" />
   <Project Path="WageCalcDemoSelf/WageCalcDemoSelf.vbproj" />
   <Project Path="WeeklyTempCalc/WeeklyTempCalc.vbproj" Id="b720d419-b40f-41bf-944d-219df2806549" />
+  <Project Path="WorkshopSelector/WorkshopSelector.vbproj" Id="90f2d6ff-6f71-4d21-942b-39af5f7d8fdb" />
 </Solution>

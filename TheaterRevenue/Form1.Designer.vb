@@ -71,7 +71,7 @@ Partial Class Form1
         ' lblAdltTicketsSold
         ' 
         lblAdltTicketsSold.AutoSize = True
-        lblAdltTicketsSold.Location = New Point(37, 120)
+        lblAdltTicketsSold.Location = New Point(57, 117)
         lblAdltTicketsSold.Name = "lblAdltTicketsSold"
         lblAdltTicketsSold.Size = New Size(88, 20)
         lblAdltTicketsSold.TabIndex = 3
@@ -80,11 +80,11 @@ Partial Class Form1
         ' lblAdltPricePerTicket
         ' 
         lblAdltPricePerTicket.AutoSize = True
-        lblAdltPricePerTicket.Location = New Point(37, 46)
+        lblAdltPricePerTicket.Location = New Point(21, 49)
         lblAdltPricePerTicket.Name = "lblAdltPricePerTicket"
-        lblAdltPricePerTicket.Size = New Size(108, 20)
+        lblAdltPricePerTicket.Size = New Size(128, 20)
         lblAdltPricePerTicket.TabIndex = 2
-        lblAdltPricePerTicket.Text = "Price Per Ticket"
+        lblAdltPricePerTicket.Text = "Price Per Ticket   $"
         ' 
         ' txtAdltTicketsSold
         ' 
@@ -116,7 +116,7 @@ Partial Class Form1
         ' lblChldTicketSold
         ' 
         lblChldTicketSold.AutoSize = True
-        lblChldTicketSold.Location = New Point(26, 117)
+        lblChldTicketSold.Location = New Point(44, 117)
         lblChldTicketSold.Name = "lblChldTicketSold"
         lblChldTicketSold.Size = New Size(88, 20)
         lblChldTicketSold.TabIndex = 3
@@ -125,15 +125,15 @@ Partial Class Form1
         ' lblChldTicketSales
         ' 
         lblChldTicketSales.AutoSize = True
-        lblChldTicketSales.Location = New Point(26, 46)
+        lblChldTicketSales.Location = New Point(14, 49)
         lblChldTicketSales.Name = "lblChldTicketSales"
-        lblChldTicketSales.Size = New Size(108, 20)
+        lblChldTicketSales.Size = New Size(124, 20)
         lblChldTicketSales.TabIndex = 2
-        lblChldTicketSales.Text = "Price Per Ticket"
+        lblChldTicketSales.Text = "Price Per Ticket  $"
         ' 
         ' txtChldTicketsSold
         ' 
-        txtChldTicketsSold.Location = New Point(140, 117)
+        txtChldTicketsSold.Location = New Point(138, 117)
         txtChldTicketsSold.Name = "txtChldTicketsSold"
         txtChldTicketsSold.Size = New Size(114, 27)
         txtChldTicketsSold.TabIndex = 1

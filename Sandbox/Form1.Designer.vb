@@ -27,6 +27,7 @@ Partial Class Form1
         lblTotal = New Label()
         lblPrompt = New Label()
         lblSalesTax = New Label()
+        lblStatus = New Label()
         SuspendLayout()
         ' 
         ' btnCalcSale_Click
@@ -72,11 +73,21 @@ Partial Class Form1
         lblSalesTax.TabIndex = 4
         lblSalesTax.Text = "Sales Tax: 7%"
         ' 
+        ' lblStatus
+        ' 
+        lblStatus.AutoSize = True
+        lblStatus.Location = New Point(589, 201)
+        lblStatus.Name = "lblStatus"
+        lblStatus.Size = New Size(53, 20)
+        lblStatus.TabIndex = 5
+        lblStatus.Text = "Label1"
+        ' 
         ' Form1
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(800, 450)
+        Controls.Add(lblStatus)
         Controls.Add(lblSalesTax)
         Controls.Add(lblPrompt)
         Controls.Add(lblTotal)
@@ -93,5 +104,6 @@ Partial Class Form1
     Friend WithEvents lblTotal As Label
     Friend WithEvents lblPrompt As Label
     Friend WithEvents lblSalesTax As Label
+    Friend WithEvents lblStatus As Label
 
 End Class
