@@ -22,123 +22,133 @@ Partial Class Form1
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        ListBox1 = New ListBox()
-        ListBox2 = New ListBox()
-        ListBox3 = New ListBox()
+        lstbWorkshop = New ListBox()
+        lstbLocation = New ListBox()
+        lstbItemized = New ListBox()
         btnAddWork = New Button()
         btnCalc = New Button()
         btnReset = New Button()
         btnExit = New Button()
-        Label1 = New Label()
-        Label2 = New Label()
+        lblPrompt = New Label()
+        lblOUTPUT = New Label()
         SuspendLayout()
         ' 
-        ' ListBox1
+        ' lstbWorkshop
         ' 
-        ListBox1.FormattingEnabled = True
-        ListBox1.Location = New Point(77, 95)
-        ListBox1.Name = "ListBox1"
-        ListBox1.Size = New Size(150, 104)
-        ListBox1.TabIndex = 0
+        lstbWorkshop.FormattingEnabled = True
+        lstbWorkshop.Items.AddRange(New Object() {"Handling Stress", "Time Management", "Supervision Skills", "Negotiation", "How to Interview"})
+        lstbWorkshop.Location = New Point(77, 71)
+        lstbWorkshop.Margin = New Padding(3, 2, 3, 2)
+        lstbWorkshop.Name = "lstbWorkshop"
+        lstbWorkshop.Size = New Size(132, 94)
+        lstbWorkshop.TabIndex = 0
         ' 
-        ' ListBox2
+        ' lstbLocation
         ' 
-        ListBox2.FormattingEnabled = True
-        ListBox2.Location = New Point(333, 95)
-        ListBox2.Name = "ListBox2"
-        ListBox2.Size = New Size(150, 104)
-        ListBox2.TabIndex = 1
+        lstbLocation.FormattingEnabled = True
+        lstbLocation.Items.AddRange(New Object() {"Austin", "Chicago", "Dallas", "Orlando", "Phoenix", "Raleigh"})
+        lstbLocation.Location = New Point(284, 71)
+        lstbLocation.Margin = New Padding(3, 2, 3, 2)
+        lstbLocation.Name = "lstbLocation"
+        lstbLocation.Size = New Size(132, 94)
+        lstbLocation.TabIndex = 1
         ' 
-        ' ListBox3
+        ' lstbItemized
         ' 
-        ListBox3.FormattingEnabled = True
-        ListBox3.Location = New Point(570, 95)
-        ListBox3.Name = "ListBox3"
-        ListBox3.Size = New Size(150, 104)
-        ListBox3.TabIndex = 2
+        lstbItemized.FormattingEnabled = True
+        lstbItemized.Location = New Point(464, 71)
+        lstbItemized.Margin = New Padding(3, 2, 3, 2)
+        lstbItemized.Name = "lstbItemized"
+        lstbItemized.Size = New Size(173, 94)
+        lstbItemized.TabIndex = 2
         ' 
         ' btnAddWork
         ' 
-        btnAddWork.Location = New Point(225, 322)
+        btnAddWork.Location = New Point(224, 242)
+        btnAddWork.Margin = New Padding(3, 2, 3, 2)
         btnAddWork.Name = "btnAddWork"
-        btnAddWork.Size = New Size(119, 45)
+        btnAddWork.Size = New Size(104, 34)
         btnAddWork.TabIndex = 3
         btnAddWork.Text = "Add Workshop"
         btnAddWork.UseVisualStyleBackColor = True
         ' 
         ' btnCalc
         ' 
-        btnCalc.Location = New Point(68, 322)
+        btnCalc.Location = New Point(94, 242)
+        btnCalc.Margin = New Padding(3, 2, 3, 2)
         btnCalc.Name = "btnCalc"
-        btnCalc.Size = New Size(119, 45)
+        btnCalc.Size = New Size(104, 34)
         btnCalc.TabIndex = 4
         btnCalc.Text = "Calculate Total"
         btnCalc.UseVisualStyleBackColor = True
         ' 
         ' btnReset
         ' 
-        btnReset.Location = New Point(395, 322)
+        btnReset.Location = New Point(353, 242)
+        btnReset.Margin = New Padding(3, 2, 3, 2)
         btnReset.Name = "btnReset"
-        btnReset.Size = New Size(119, 45)
+        btnReset.Size = New Size(104, 34)
         btnReset.TabIndex = 5
         btnReset.Text = "Reset"
         btnReset.UseVisualStyleBackColor = True
         ' 
         ' btnExit
         ' 
-        btnExit.Location = New Point(558, 322)
+        btnExit.Location = New Point(488, 242)
+        btnExit.Margin = New Padding(3, 2, 3, 2)
         btnExit.Name = "btnExit"
-        btnExit.Size = New Size(117, 45)
+        btnExit.Size = New Size(102, 34)
         btnExit.TabIndex = 6
         btnExit.Text = "Exit"
         btnExit.UseVisualStyleBackColor = True
         ' 
-        ' Label1
+        ' lblPrompt
         ' 
-        Label1.AutoSize = True
-        Label1.Location = New Point(225, 255)
-        Label1.Name = "Label1"
-        Label1.Size = New Size(53, 20)
-        Label1.TabIndex = 7
-        Label1.Text = "Label1"
+        lblPrompt.AutoSize = True
+        lblPrompt.Location = New Point(214, 186)
+        lblPrompt.Name = "lblPrompt"
+        lblPrompt.Size = New Size(63, 15)
+        lblPrompt.TabIndex = 7
+        lblPrompt.Text = "Total Cost:"
         ' 
-        ' Label2
+        ' lblOUTPUT
         ' 
-        Label2.AutoSize = True
-        Label2.Location = New Point(395, 254)
-        Label2.Name = "Label2"
-        Label2.Size = New Size(53, 20)
-        Label2.TabIndex = 8
-        Label2.Text = "Label2"
+        lblOUTPUT.BorderStyle = BorderStyle.Fixed3D
+        lblOUTPUT.Location = New Point(301, 181)
+        lblOUTPUT.Name = "lblOUTPUT"
+        lblOUTPUT.Size = New Size(104, 26)
+        lblOUTPUT.TabIndex = 8
+        lblOUTPUT.Text = "OUTPUT"
         ' 
         ' Form1
         ' 
-        AutoScaleDimensions = New SizeF(8F, 20F)
+        AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(800, 450)
-        Controls.Add(Label2)
-        Controls.Add(Label1)
+        ClientSize = New Size(700, 338)
+        Controls.Add(lblOUTPUT)
+        Controls.Add(lblPrompt)
         Controls.Add(btnExit)
         Controls.Add(btnReset)
         Controls.Add(btnCalc)
         Controls.Add(btnAddWork)
-        Controls.Add(ListBox3)
-        Controls.Add(ListBox2)
-        Controls.Add(ListBox1)
+        Controls.Add(lstbItemized)
+        Controls.Add(lstbLocation)
+        Controls.Add(lstbWorkshop)
+        Margin = New Padding(3, 2, 3, 2)
         Name = "Form1"
         Text = "Form1"
         ResumeLayout(False)
         PerformLayout()
     End Sub
 
-    Friend WithEvents ListBox1 As ListBox
-    Friend WithEvents ListBox2 As ListBox
-    Friend WithEvents ListBox3 As ListBox
+    Friend WithEvents lstbWorkshop As ListBox
+    Friend WithEvents lstbLocation As ListBox
+    Friend WithEvents lstbItemized As ListBox
     Friend WithEvents btnAddWork As Button
     Friend WithEvents btnCalc As Button
     Friend WithEvents btnReset As Button
     Friend WithEvents btnExit As Button
-    Friend WithEvents Label1 As Label
-    Friend WithEvents Label2 As Label
+    Friend WithEvents lblPrompt As Label
+    Friend WithEvents lblOUTPUT As Label
 
 End Class
