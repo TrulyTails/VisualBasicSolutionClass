@@ -94,7 +94,7 @@
         Decimal.TryParse(txtAdltTicketsSold.Text, AdltSold)
         Decimal.TryParse(txtChldPricePerTicket.Text, ChldPrice)
         Decimal.TryParse(txtChldTicketsSold.Text, ChldSold)
-    End Sub
 
+    End Sub
 
 End Class
