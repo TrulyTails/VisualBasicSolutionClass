@@ -13,6 +13,21 @@ Public Class Form2
 
     Public intCount As Integer = 0
 
+    Dim originalImages As New Dictionary(Of PictureBox, Image)
+
+
+
+    Public Shared Map1Picker As String = ""
+    Public Shared Map1Name As String = ""
+    Public Shared Map1SideString As String = ""
+
+    Public Shared Map2Picker As String = ""
+    Public Shared Map2Name As String = ""
+    Public Shared Map2SideString As String = ""
+
+    Public Shared Map3Name As String = ""
+    Public Shared Map3SideString As String = ""
+
     Private Sub Form2_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         lblSelectedMapOUTPUT.Text = String.Empty
@@ -20,10 +35,17 @@ Public Class Form2
         ' Home/Team 1 always starts, loads starting team name
         whoIsCurrentTeam()
         currentPhase()
+
+        Dim allMaps As PictureBox() = {Abyss, Split, Summit, Haven, Lotus, Ascent, Sunset}
+        For Each pb In allMaps
+            originalImages.Add(pb, pb.Image)
+        Next
+
+        UpdateTurnPrompt()
     End Sub
 
     Public Sub whoIsCurrentTeam()
-
+        ' false is home true is away
         If boolCurrentTeam = False Then
             currentTeam = Form1.strHome
             lblCurrentTeamOUTPUT.Text = currentTeam
@@ -44,20 +66,20 @@ Public Class Form2
     End Sub
 
     Public Sub turnOrder(clickedBox As PictureBox)
-        ' 1. Apply the visual change to the clicked box based on the CURRENT turn
         Select Case intCount
             Case 0, 1, 6, 7
-                ' Ban Turns
-                ClickedBanned(clickedBox)
-            Case 2, 4
-                ' Pick Turns
-                ClickedPicked(clickedBox)
+                MapGraphics.ClickedBanned(clickedBox)
+            Case 2
+                MapGraphics.ClickedPicked(clickedBox)
+                Map1Picker = currentTeam ' Saves who picked it
+                Map1Name = clickedBox.Name ' Saves the map name
+            Case 4
+                MapGraphics.ClickedPicked(clickedBox)
+                Map2Picker = currentTeam
+                Map2Name = clickedBox.Name
         End Select
 
-        ' 2. Advance the turn counter
         intCount += 1
-
-        ' 3. Update the UI so it immediately prompts the NEXT turn
         UpdateTurnPrompt()
     End Sub
 
@@ -67,20 +89,18 @@ Public Class Form2
 
 
         If clickedBox.Tag IsNot Nothing Then
-            SystemSounds.Beep.Play()
             Exit Sub
         End If
+
+        clickedBox.Image = originalImages(clickedBox)
 
         lblSelectedMapOUTPUT.Text = clickedBox.Name
         turnOrder(clickedBox)
 
-
-
-
     End Sub
 
 
-    ' Add this new subroutine to handle all your UI label updates based on intCount
+
     Public Sub UpdateTurnPrompt()
         ' Set the variables for whoever's turn is CURRENTLY active
         Select Case intCount
@@ -106,6 +126,8 @@ Public Class Form2
                 popup.lblCurrentTeam.Text = currentTeam
                 popup.lblSelectedMapOUTPUT.Text = "Map: " & lblSelectedMapOUTPUT.Text
                 If popup.ShowDialog() = DialogResult.OK Then
+                    Map1SideString = currentTeam & ": " & popup.SelectedSide
+
                     MessageBox.Show(currentTeam & " chose to start on " & popup.SelectedSide)
                     intCount += 1
                     UpdateTurnPrompt()
@@ -125,12 +147,13 @@ Public Class Form2
                 popup.lblSelectedMapOUTPUT.Text = "Map: " & lblSelectedMapOUTPUT.Text
                 popup.lblCurrentTeam.Text = currentTeam
                 If popup.ShowDialog() = DialogResult.OK Then
-                    MessageBox.Show(currentTeam & " chose to start on " & popup.SelectedSide)
+                    ' FIX: Save their side choice to memory
+                    Map2SideString = currentTeam & ": " & popup.SelectedSide
 
+                    MessageBox.Show(currentTeam & " chose to start on " & popup.SelectedSide)
                     intCount += 1
                     UpdateTurnPrompt()
                 End If
-                Exit Sub
                 Exit Sub
             Case 6
                 ' Home Bans Map
@@ -141,27 +164,40 @@ Public Class Form2
                 boolCurrentTeam = True
                 boolAttackOrDefend = False
             Case 8
-                ' The final unselected map is automatically picked as the Decider
-                ' 1. Put all your map PictureBoxes into a quick list
                 Dim allMaps As PictureBox() = {Abyss, Split, Summit, Haven, Lotus, Ascent, Sunset}
-
-                ' 2. Loop through them to find the one that hasn't been clicked (Tag is still empty)
                 For Each mapBox In allMaps
                     If mapBox.Tag Is Nothing Then
-
-                        ' 3. Update the label and apply the Green Checkmark
+                        ' 1. Auto-pick the last map
                         lblSelectedMapOUTPUT.Text = mapBox.Name
-                        ClickedPicked(mapBox)
+                        MapGraphics.ClickedPicked(mapBox)
+                        Map3Name = mapBox.Name
 
-                        ' 4. Update the UI to show the draft is over
-                        lblCurrentPhase.Text = "DECIDER MAP"
-                        lblCurrentTeamOUTPUT.Text = "FINAL MAP"
+                        ' 2. Setup the UI for the Home Team's side pick
+                        boolCurrentTeam = False
+                        lblCurrentPhase.Text = "SIDE PICK"
+                        whoIsCurrentTeam()
 
-                        ' 5. Break out of the loop and the subroutine
+                        ' 3. Show the Side Pick Popup
+                        Dim popup As New frmSidePick()
+                        popup.Text = currentTeam & " - Pick Starting Side"
+                        popup.lblCurrentTeam.Text = currentTeam
+                        popup.lblSelectedMapOUTPUT.Text = "Map: " & Map3Name
+
+                        If popup.ShowDialog() = DialogResult.OK Then
+                            ' 4. Save the choice to memory
+                            Map3SideString = currentTeam & ": " & popup.SelectedSide
+
+                            MessageBox.Show(currentTeam & " chose to start on " & popup.SelectedSide)
+
+                            ' 5. NOW open the final receipt
+                            Dim finalReceipt As New receipt()
+                            finalReceipt.Show()
+                        End If
+
                         Exit For
                     End If
                 Next
-                Exit Sub ' Stop running here so it doesn't try to overwrite the labels at the bottom
+                Exit Sub
         End Select
 
         ' Update the actual labels
@@ -176,101 +212,32 @@ Public Class Form2
     End Sub
 
 
+    Private Sub PictureBox_MouseEnter(sender As Object, e As EventArgs) Handles Abyss.MouseEnter, Split.MouseEnter, Summit.MouseEnter, Haven.MouseEnter, Lotus.MouseEnter, Ascent.MouseEnter, Sunset.MouseEnter
+        Dim hoveredBox As PictureBox = CType(sender, PictureBox)
 
-    Public Sub ClickedBanned(clickedBox)
-        ' 1. Safely store the original image in the Tag property before modifying it
-        If clickedBox.Tag Is Nothing AndAlso clickedBox.Image IsNot Nothing Then
-            clickedBox.Tag = clickedBox.Image
+        ' If it's already been selected, ignore the hover
+        If hoveredBox.Tag IsNot Nothing Then Exit Sub
+
+        ' Update the label
+        lblSelectedMapOUTPUT.Text = hoveredBox.Name
+
+        ' Check phase and draw the corresponding preview
+        If boolAttackOrDefend = False Then ' BANNING
+            MapGraphics.HoverBanned(hoveredBox, originalImages(hoveredBox))
+        Else ' PICKING
+            MapGraphics.HoverPicked(hoveredBox, originalImages(hoveredBox))
         End If
-
-        ' 2. Apply the grey overlay and the red X
-        If clickedBox.Tag IsNot Nothing Then
-            ' Always start with a fresh copy of the original image from Tag
-            Dim originalImg As Image = CType(clickedBox.Tag, Image)
-            Dim bmp As New Bitmap(originalImg)
-
-            Using g As Graphics = Graphics.FromImage(bmp)
-                ' Make lines smooth
-                g.SmoothingMode = Drawing2D.SmoothingMode.AntiAlias
-
-                ' Draw the semi-transparent overlay (Switched to Black per your code update)
-                Using brush As New SolidBrush(Color.FromArgb(128, Color.Black))
-                    g.FillRectangle(brush, 0, 0, bmp.Width, bmp.Height)
-                End Using
-
-                ' Draw a thicker Red X (Width bumped to 15 pixels)
-                Dim penThickness As Integer = 15
-                Using redPen As New Pen(Color.Red, penThickness)
-                    ' Line 1: Top-Left to Bottom-Right
-                    g.DrawLine(redPen, 0, 0, bmp.Width, bmp.Height)
-                    ' Line 2: Top-Right to Bottom-Left
-                    g.DrawLine(redPen, bmp.Width, 0, 0, bmp.Height)
-                End Using
-            End Using
-
-            ' Dispose of the old modified image to save memory before assigning the new one
-            If clickedBox.Image IsNot originalImg AndAlso clickedBox.Image IsNot Nothing Then
-                clickedBox.Image.Dispose()
-            End If
-
-            clickedBox.Image = bmp
-        End If
-
-
     End Sub
 
+    Private Sub PictureBox_MouseLeave(sender As Object, e As EventArgs) Handles Abyss.MouseLeave, Split.MouseLeave, Summit.MouseLeave, Haven.MouseLeave, Lotus.MouseLeave, Ascent.MouseLeave, Sunset.MouseLeave
+        Dim hoveredBox As PictureBox = CType(sender, PictureBox)
 
-    Public Sub ClickedPicked(clickedBox)
-        ' 1. Safely store the original image in the Tag property before modifying it
-        If clickedBox.Tag Is Nothing AndAlso clickedBox.Image IsNot Nothing Then
-            clickedBox.Tag = clickedBox.Image
-        End If
+        ' If it's already been selected, ignore
+        If hoveredBox.Tag IsNot Nothing Then Exit Sub
 
-        ' 2. Apply the dark overlay and the sharp green check mark
-        If clickedBox.Tag IsNot Nothing Then
-            ' Always start with a fresh copy of the original image from Tag
-            Dim originalImg As Image = CType(clickedBox.Tag, Image)
-            Dim bmp As New Bitmap(originalImg)
-
-            Using g As Graphics = Graphics.FromImage(bmp)
-                ' Make lines crisp and clean
-                g.SmoothingMode = Drawing2D.SmoothingMode.AntiAlias
-
-                ' Draw the semi-transparent black overlay
-                Using brush As New SolidBrush(Color.FromArgb(128, Color.Gray))
-                    g.FillRectangle(brush, 0, 0, bmp.Width, bmp.Height)
-                End Using
-
-                ' Draw a thick Green Check Mark (Width matched at 15 pixels)
-                Dim penThickness As Integer = 15
-                Using greenPen As New Pen(Color.LimeGreen, penThickness)
-                    ' Force a perfectly sharp corner joint
-                    greenPen.LineJoin = Drawing2D.LineJoin.Miter
-                    greenPen.StartCap = Drawing2D.LineCap.Flat
-                    greenPen.EndCap = Drawing2D.LineCap.Flat
-
-                    ' Sharp angled coordinates based on image scale
-                    ' Point 1: Left start point (25% across, 55% down)
-                    Dim p1 As New Point(CInt(bmp.Width * 0.25), CInt(bmp.Height * 0.55))
-                    ' Point 2: Bottom vertex point (dropped down to 85% for a sharper angle)
-                    Dim p2 As New Point(CInt(bmp.Width * 0.45), CInt(bmp.Height * 0.85))
-                    ' Point 3: Right top point (extended up to 15% from the top)
-                    Dim p3 As New Point(CInt(bmp.Width * 0.8), CInt(bmp.Height * 0.15))
-
-                    ' Draw the check mark lines
-                    g.DrawLine(greenPen, p1, p2)
-                    g.DrawLine(greenPen, p2, p3)
-                End Using
-            End Using
-
-            ' Dispose of the old modified image to save memory before assigning the new one
-            If clickedBox.Image IsNot originalImg AndAlso clickedBox.Image IsNot Nothing Then
-                clickedBox.Image.Dispose()
-            End If
-
-            clickedBox.Image = bmp
-        End If
-
+        ' Restore the clean, original image
+        hoveredBox.Image = originalImages(hoveredBox)
+        lblSelectedMapOUTPUT.Text = String.Empty ' Or change it to "Waiting..."
     End Sub
 
 End Class

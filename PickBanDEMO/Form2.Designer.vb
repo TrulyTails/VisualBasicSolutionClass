@@ -34,6 +34,13 @@ Partial Class Form2
         lblSelectedMapOUTPUT = New Label()
         btnExit = New Button()
         lblCurrentPhase = New Label()
+        lblMap1 = New Label()
+        lblMap2 = New Label()
+        lblMap3 = New Label()
+        lblMap4 = New Label()
+        lblMap5 = New Label()
+        lblMap6 = New Label()
+        lblMap7 = New Label()
         CType(Abyss, ComponentModel.ISupportInitialize).BeginInit()
         CType(Summit, ComponentModel.ISupportInitialize).BeginInit()
         CType(Split, ComponentModel.ISupportInitialize).BeginInit()
@@ -163,11 +170,88 @@ Partial Class Form2
         lblCurrentPhase.TabIndex = 11
         lblCurrentPhase.Text = "phase"
         ' 
+        ' lblMap1
+        ' 
+        lblMap1.AutoSize = True
+        lblMap1.Font = New Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        lblMap1.Location = New Point(117, 9)
+        lblMap1.Name = "lblMap1"
+        lblMap1.Size = New Size(68, 24)
+        lblMap1.TabIndex = 12
+        lblMap1.Text = "Abyss"
+        ' 
+        ' lblMap2
+        ' 
+        lblMap2.AutoSize = True
+        lblMap2.Font = New Font("Arial", 12F, FontStyle.Bold)
+        lblMap2.Location = New Point(406, 9)
+        lblMap2.Name = "lblMap2"
+        lblMap2.Size = New Size(52, 24)
+        lblMap2.TabIndex = 13
+        lblMap2.Text = "Split"
+        ' 
+        ' lblMap3
+        ' 
+        lblMap3.AutoSize = True
+        lblMap3.Font = New Font("Arial", 12F, FontStyle.Bold)
+        lblMap3.Location = New Point(682, 6)
+        lblMap3.Name = "lblMap3"
+        lblMap3.Size = New Size(81, 24)
+        lblMap3.TabIndex = 14
+        lblMap3.Text = "Summit"
+        ' 
+        ' lblMap4
+        ' 
+        lblMap4.AutoSize = True
+        lblMap4.Font = New Font("Arial", 12F, FontStyle.Bold)
+        lblMap4.Location = New Point(976, 9)
+        lblMap4.Name = "lblMap4"
+        lblMap4.Size = New Size(69, 24)
+        lblMap4.TabIndex = 15
+        lblMap4.Text = "Haven"
+        ' 
+        ' lblMap5
+        ' 
+        lblMap5.AutoSize = True
+        lblMap5.Font = New Font("Arial", 12F, FontStyle.Bold)
+        lblMap5.Location = New Point(258, 209)
+        lblMap5.Name = "lblMap5"
+        lblMap5.Size = New Size(64, 24)
+        lblMap5.TabIndex = 16
+        lblMap5.Text = "Lotus"
+        ' 
+        ' lblMap6
+        ' 
+        lblMap6.AutoSize = True
+        lblMap6.Font = New Font("Arial", 12F, FontStyle.Bold)
+        lblMap6.Location = New Point(534, 209)
+        lblMap6.Name = "lblMap6"
+        lblMap6.Size = New Size(75, 24)
+        lblMap6.TabIndex = 17
+        lblMap6.Text = "Ascent"
+        ' 
+        ' lblMap7
+        ' 
+        lblMap7.AutoSize = True
+        lblMap7.Font = New Font("Arial", 12F, FontStyle.Bold)
+        lblMap7.Location = New Point(814, 209)
+        lblMap7.Name = "lblMap7"
+        lblMap7.Size = New Size(76, 24)
+        lblMap7.TabIndex = 18
+        lblMap7.Text = "Sunset"
+        ' 
         ' Form2
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(1150, 579)
+        Controls.Add(lblMap7)
+        Controls.Add(lblMap6)
+        Controls.Add(lblMap5)
+        Controls.Add(lblMap4)
+        Controls.Add(lblMap3)
+        Controls.Add(lblMap2)
+        Controls.Add(lblMap1)
         Controls.Add(lblCurrentPhase)
         Controls.Add(btnExit)
         Controls.Add(lblSelectedMapOUTPUT)
@@ -205,4 +289,11 @@ Partial Class Form2
     Friend WithEvents lblSelectedMapOUTPUT As Label
     Friend WithEvents btnExit As Button
     Friend WithEvents lblCurrentPhase As Label
+    Friend WithEvents lblMap1 As Label
+    Friend WithEvents lblMap2 As Label
+    Friend WithEvents lblMap3 As Label
+    Friend WithEvents lblMap4 As Label
+    Friend WithEvents lblMap5 As Label
+    Friend WithEvents lblMap6 As Label
+    Friend WithEvents lblMap7 As Label
 End Class
