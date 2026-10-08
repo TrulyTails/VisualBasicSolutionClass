@@ -41,7 +41,10 @@ Public Class Form2
             originalImages.Add(pb, pb.Image)
         Next
 
-        UpdateTurnPrompt()
+        boolCurrentTeam = False
+        boolAttackOrDefend = False
+        whoIsCurrentTeam()
+        currentPhase()
     End Sub
 
     Public Sub whoIsCurrentTeam()
@@ -65,23 +68,95 @@ Public Class Form2
         End If
     End Sub
 
+    Private Sub PromptSidePick(pickingTeam As String, mapName As String, mapNum As Integer)
+        Dim popup As New frmSidePick()
+        popup.Text = pickingTeam & " - Pick Starting Side"
+        popup.lblCurrentTeam.Text = pickingTeam
+        popup.lblSelectedMapOUTPUT.Text = "Map: " & mapName
+
+        If popup.ShowDialog() = DialogResult.OK Then
+            Dim sideChoice As String = pickingTeam & ": " & popup.SelectedSide
+
+            ' Save to the correct memory slot
+            If mapNum = 1 Then Map1SideString = sideChoice
+            If mapNum = 2 Then Map2SideString = sideChoice
+            If mapNum = 3 Then Map3SideString = sideChoice
+
+            MessageBox.Show(pickingTeam & " chose to start on " & popup.SelectedSide)
+        End If
+    End Sub
+
+
     Public Sub turnOrder(clickedBox As PictureBox)
         Select Case intCount
-            Case 0, 1, 6, 7
+            Case 0 ' Home Ban
                 MapGraphics.ClickedBanned(clickedBox)
-            Case 2
+                boolCurrentTeam = True ' Setup next turn (Away)
+                boolAttackOrDefend = False
+
+            Case 1 ' Away Ban
+                MapGraphics.ClickedBanned(clickedBox)
+                boolCurrentTeam = False ' Setup next turn (Home)
+                boolAttackOrDefend = True
+
+            Case 2 ' Home Picks Map 1
                 MapGraphics.ClickedPicked(clickedBox)
-                Map1Picker = currentTeam ' Saves who picked it
-                Map1Name = clickedBox.Name ' Saves the map name
-            Case 4
+                Map1Picker = currentTeam
+                Map1Name = clickedBox.Name
+
+                ' Prompt Away team for Side Pick 
+                PromptSidePick(Form1.strAway, Map1Name, 1)
+
+                boolCurrentTeam = True ' Setup next turn (Away)
+                boolAttackOrDefend = True
+
+            Case 3 ' Away Picks Map 2
                 MapGraphics.ClickedPicked(clickedBox)
                 Map2Picker = currentTeam
                 Map2Name = clickedBox.Name
+
+                ' Prompt Home team for Side Pick immediately!
+                PromptSidePick(Form1.strHome, Map2Name, 2)
+
+                boolCurrentTeam = False ' Setup next turn (Home)
+                boolAttackOrDefend = False
+
+            Case 4 ' Home Ban
+                MapGraphics.ClickedBanned(clickedBox)
+                boolCurrentTeam = True ' Setup next turn (Away)
+                boolAttackOrDefend = False
+
+            Case 5 ' Away Ban & Auto-Decider
+                MapGraphics.ClickedBanned(clickedBox)
+
+                ' Find the final unselected map
+                Dim allMaps As PictureBox() = {Abyss, Split, Summit, Haven, Lotus, Ascent, Sunset}
+                For Each mapBox In allMaps
+                    If mapBox.Tag Is Nothing Then
+                        MapGraphics.ClickedPicked(mapBox)
+                        Map3Name = mapBox.Name
+                        lblSelectedMapOUTPUT.Text = mapBox.Name
+
+                        ' Prompt Home team for Side Pick on the Decider
+                        PromptSidePick(Form1.strHome, Map3Name, 3)
+
+                        ' Open the receipt and end the draft
+                        lblCurrentPhase.Text = "DECIDER MAP"
+                        lblCurrentTeamOUTPUT.Text = "FINAL MAP"
+                        Dim finalReceipt As New receipt()
+                        finalReceipt.Show()
+                        Exit For
+                    End If
+                Next
+                Exit Sub ' Stop running here, draft is over
         End Select
 
+        'counter and update the UI labels for the next turn
         intCount += 1
-        UpdateTurnPrompt()
+        whoIsCurrentTeam()
+        currentPhase()
     End Sub
+
 
     Public Sub PictureBox_Click(sender As Object, e As EventArgs) Handles Abyss.Click, Split.Click, Summit.Click, Haven.Click, Lotus.Click, Ascent.Click, Sunset.Click
 
@@ -98,114 +173,6 @@ Public Class Form2
         turnOrder(clickedBox)
 
     End Sub
-
-
-
-    Public Sub UpdateTurnPrompt()
-        ' Set the variables for whoever's turn is CURRENTLY active
-        Select Case intCount
-            Case 0
-                ' Home Ban
-                boolCurrentTeam = False
-                boolAttackOrDefend = False
-            Case 1
-                ' Away Ban
-                boolCurrentTeam = True
-                boolAttackOrDefend = False
-            Case 2
-                ' Home Picks Map(
-                boolCurrentTeam = False
-                boolAttackOrDefend = True
-            Case 3
-                ' Away Picks Side (Map clicks normally shouldn't happen here, but set UI anyway)
-                boolCurrentTeam = True
-                lblCurrentPhase.Text = "SIDE PICK" ' Temporary override until you build side picks
-                whoIsCurrentTeam()
-                Dim popup As New frmSidePick()
-                popup.Text = currentTeam & " - Pick Starting Side"
-                popup.lblCurrentTeam.Text = currentTeam
-                popup.lblSelectedMapOUTPUT.Text = "Map: " & lblSelectedMapOUTPUT.Text
-                If popup.ShowDialog() = DialogResult.OK Then
-                    Map1SideString = currentTeam & ": " & popup.SelectedSide
-
-                    MessageBox.Show(currentTeam & " chose to start on " & popup.SelectedSide)
-                    intCount += 1
-                    UpdateTurnPrompt()
-                End If
-                Exit Sub
-            Case 4
-                ' Away Picks Map
-                boolCurrentTeam = True
-                boolAttackOrDefend = True
-            Case 5
-                ' Home Picks Side
-                boolCurrentTeam = False
-                lblCurrentPhase.Text = "SIDE PICK"
-                whoIsCurrentTeam()
-                Dim popup As New frmSidePick()
-                popup.Text = currentTeam & " - Pick Starting Side"
-                popup.lblSelectedMapOUTPUT.Text = "Map: " & lblSelectedMapOUTPUT.Text
-                popup.lblCurrentTeam.Text = currentTeam
-                If popup.ShowDialog() = DialogResult.OK Then
-                    ' FIX: Save their side choice to memory
-                    Map2SideString = currentTeam & ": " & popup.SelectedSide
-
-                    MessageBox.Show(currentTeam & " chose to start on " & popup.SelectedSide)
-                    intCount += 1
-                    UpdateTurnPrompt()
-                End If
-                Exit Sub
-            Case 6
-                ' Home Bans Map
-                boolCurrentTeam = False
-                boolAttackOrDefend = False
-            Case 7
-                ' Away Bans Map
-                boolCurrentTeam = True
-                boolAttackOrDefend = False
-            Case 8
-                Dim allMaps As PictureBox() = {Abyss, Split, Summit, Haven, Lotus, Ascent, Sunset}
-                For Each mapBox In allMaps
-                    If mapBox.Tag Is Nothing Then
-                        ' 1. Auto-pick the last map
-                        lblSelectedMapOUTPUT.Text = mapBox.Name
-                        MapGraphics.ClickedPicked(mapBox)
-                        Map3Name = mapBox.Name
-
-                        ' 2. Setup the UI for the Home Team's side pick
-                        boolCurrentTeam = False
-                        lblCurrentPhase.Text = "SIDE PICK"
-                        whoIsCurrentTeam()
-
-                        ' 3. Show the Side Pick Popup
-                        Dim popup As New frmSidePick()
-                        popup.Text = currentTeam & " - Pick Starting Side"
-                        popup.lblCurrentTeam.Text = currentTeam
-                        popup.lblSelectedMapOUTPUT.Text = "Map: " & Map3Name
-
-                        If popup.ShowDialog() = DialogResult.OK Then
-                            ' 4. Save the choice to memory
-                            Map3SideString = currentTeam & ": " & popup.SelectedSide
-
-                            MessageBox.Show(currentTeam & " chose to start on " & popup.SelectedSide)
-
-                            ' 5. NOW open the final receipt
-                            Dim finalReceipt As New receipt()
-                            finalReceipt.Show()
-                        End If
-
-                        Exit For
-                    End If
-                Next
-                Exit Sub
-        End Select
-
-        ' Update the actual labels
-        whoIsCurrentTeam()
-        currentPhase()
-    End Sub
-
-
 
     Private Sub btnExit_Click(sender As Object, e As EventArgs) Handles btnExit.Click
         Application.Exit()
@@ -237,7 +204,7 @@ Public Class Form2
 
         ' Restore the clean, original image
         hoveredBox.Image = originalImages(hoveredBox)
-        lblSelectedMapOUTPUT.Text = String.Empty ' Or change it to "Waiting..."
+        lblSelectedMapOUTPUT.Text = String.Empty
     End Sub
 
 End Class
