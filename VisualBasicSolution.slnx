@@ -1,10 +1,12 @@
 <Solution>
   <Project Path="CardIdentifier/CardIdentifier.vbproj" Id="349dd3de-b726-4038-bb1b-0a5c93aa8edc" />
+  <Project Path="CarpetPriceCalc/CarpetPriceCalc.vbproj" Id="614cf1c6-3098-49f8-a66c-85d5c9ea4754" />
   <Project Path="CellPhonePackages/CellPhonePackages.vbproj" Id="51a2913c-aa7e-47f3-915f-edfda401104f" />
   <Project Path="FatGramCalc/FatGramCalc.vbproj" Id="5d403d9d-de29-4bd2-aca5-96b98a66e35f" />
   <Project Path="HelloWorld/HelloWorld.vbproj" Id="a2b57a26-6f58-4605-a436-f3d4bc007676" />
   <Project Path="HospitalCharges/HospitalCharges.vbproj" Id="3ccaf4ac-3a6b-47b7-b768-77ac063a04c6" />
   <Project Path="KayakBrowserChal1/KayakBrowserChal1.vbproj" Id="86886944-4ad0-43b4-b097-a7c1355e2eea" />
+  <Project Path="KayakPricing/KayakPricing.vbproj" Id="370816ea-a9ee-436d-902f-eb8b0ac654d2" />
   <Project Path="MathTutor/MathTutor.vbproj" Id="50854c2a-92b2-4705-8b6f-53bbd83b6c43" />
   <Project Path="MPGCalc/MPGCalc.vbproj" Id="5984c5c4-be5f-4191-96bd-7c73875b5ac0" />
   <Project Path="PickBanDEMO/PickBanDEMO.vbproj" Id="65118aca-5018-4b08-b88e-653bc85ff90d" />
